@@ -136,7 +136,7 @@ public class BattleScreen implements Screen{
         }
         else{
             gp.ui.drawSubWindow(gp.tileSize*6, gp.screenHeight-gp.tileSize*4, gp.tileSize*12, gp.tileSize*4);
-            gp.ui.drawMessage(gp.ui.getXforCenteredText(gp.ui.message.getFirst()), gp.screenHeight+gp.tileSize, 50);
+            gp.ui.drawMessage(gp.ui.getXforCenteredText(gp.ui.message.get(0)), gp.screenHeight+gp.tileSize, 50);
         }
 
 

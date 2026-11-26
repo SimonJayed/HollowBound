@@ -73,7 +73,7 @@ public class EventScenes implements Screen{
                         this.dialogues.add("...");
                         this.dialogues.add("...");
                         currentDialogue = this.dialogues.get(this.dialogueIndex);
-                        dialogues.removeFirst();
+                        dialogues.remove(0);
 
                         canClick = false;
 
@@ -179,7 +179,7 @@ public class EventScenes implements Screen{
                         gp.event.dialogues.add("...");
                         gp.event.dialogues.add(".....");
                         currentDialogue = dialogues.get(dialogueIndex);
-                        dialogues.removeFirst();
+                        dialogues.remove(0);
 
                         System.out.println("Check");
                         entitySet = true;

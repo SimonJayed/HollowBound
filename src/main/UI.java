@@ -231,8 +231,8 @@ public class UI {
 
                 if(gp.gameState == gp.battleState){
                     if (i >= 1){
-                        message.removeFirst();
-                        messageCounter.removeFirst();
+                        message.remove(0);
+                        messageCounter.remove(0);
                     }
                 }
                 else{
@@ -284,7 +284,7 @@ public class UI {
 //                else{
 //                    description.removeFirst();
 //                }
-                description.removeFirst();
+                description.remove(0);
             }
         }
     }

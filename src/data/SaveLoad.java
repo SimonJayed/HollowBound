@@ -7,6 +7,9 @@ import entity.components.Skill;
 import main.GamePanel;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class SaveLoad {
     GamePanel gp;
@@ -17,49 +20,51 @@ public class SaveLoad {
 
     public void save() {
         try {
-            ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("save.dat")));
+            Path saveFile = getSaveFilePath();
+            Files.createDirectories(saveFile.getParent());
+            try (ObjectOutputStream oos = new ObjectOutputStream(Files.newOutputStream(saveFile))) {
 
-            DataStorage ds = new DataStorage();
+                DataStorage ds = new DataStorage();
 
-            ds.level = gp.player.level;
-            ds.name = gp.player.getName();
-            ds.worldX = gp.player.worldX;
-            ds.worldY = gp.player.worldY;
-            ds.spawnPointX = gp.player.spawnPointX;
-            ds.spawnPointY = gp.player.spawnPointY;
-            ds.speed = gp.player.speed;
-            ds.tempSpeed = gp.player.tempSpeed;
-            ds.attack = gp.player.attack;
-            ds.defense = gp.player.defense;
-            ds.exp = gp.player.exp;
-            ds.nextLevelExp = gp.player.nextLevelExp;
-            ds.sizeIncrement = gp.player.sizeIncrement;
-            ds.initialHP = gp.player.initialHP;
-            ds.initialEnergy = gp.player.initialEnergy;
-            ds.maxHP = gp.player.maxHP;
-            ds.hp = gp.player.hp;
-            ds.maxEnergy = gp.player.maxEnergy;
-            ds.energy = gp.player.energy;
-            ds.energyRegen = gp.player.energyRegen;
-            ds.vit = gp.player.vit;
-            ds.pow = gp.player.pow;
-            ds.mag = gp.player.mag;
-            ds.agi = gp.player.agi;
-            ds.luck = gp.player.luck;
-            ds.hasSave = gp.player.hasSave;
-            ds.event0Flag = gp.player.event0Flag;
-            ds.event1Flag = gp.player.event1Flag;
-            ds.event2Flag = gp.player.event2Flag;
-            ds.event3Flag = gp.player.event3Flag;
-            ds.event4Flag = gp.player.event4Flag;
+                ds.level = gp.player.level;
+                ds.name = gp.player.getName();
+                ds.worldX = gp.player.worldX;
+                ds.worldY = gp.player.worldY;
+                ds.spawnPointX = gp.player.spawnPointX;
+                ds.spawnPointY = gp.player.spawnPointY;
+                ds.speed = gp.player.speed;
+                ds.tempSpeed = gp.player.tempSpeed;
+                ds.attack = gp.player.attack;
+                ds.defense = gp.player.defense;
+                ds.exp = gp.player.exp;
+                ds.nextLevelExp = gp.player.nextLevelExp;
+                ds.sizeIncrement = gp.player.sizeIncrement;
+                ds.initialHP = gp.player.initialHP;
+                ds.initialEnergy = gp.player.initialEnergy;
+                ds.maxHP = gp.player.maxHP;
+                ds.hp = gp.player.hp;
+                ds.maxEnergy = gp.player.maxEnergy;
+                ds.energy = gp.player.energy;
+                ds.energyRegen = gp.player.energyRegen;
+                ds.vit = gp.player.vit;
+                ds.pow = gp.player.pow;
+                ds.mag = gp.player.mag;
+                ds.agi = gp.player.agi;
+                ds.luck = gp.player.luck;
+                ds.hasSave = gp.player.hasSave;
+                ds.event0Flag = gp.player.event0Flag;
+                ds.event1Flag = gp.player.event1Flag;
+                ds.event2Flag = gp.player.event2Flag;
+                ds.event3Flag = gp.player.event3Flag;
+                ds.event4Flag = gp.player.event4Flag;
 
-            ds.playing = gp.player.playing;
+                ds.playing = gp.player.playing;
 
-            ds.currentMap = gp.currentMap;
+                ds.currentMap = gp.currentMap;
 
 
-            oos.writeObject(ds);
-            oos.close();
+                oos.writeObject(ds);
+            }
             System.out.println("Game saved successfully!");
 
         } catch (Exception e) {
@@ -70,10 +75,18 @@ public class SaveLoad {
 
     public void load() {
         try {
-            ObjectInputStream ois = new ObjectInputStream(new FileInputStream("save.dat"));
+            Path saveFile = getSaveFilePath();
+            if (!Files.exists(saveFile)) {
+                Path legacySaveFile = Paths.get("save.dat").toAbsolutePath();
+                if (Files.exists(legacySaveFile)) {
+                    saveFile = legacySaveFile;
+                }
+            }
 
-            DataStorage ds = (DataStorage)ois.readObject();
-            ois.close();
+            DataStorage ds;
+            try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(saveFile))) {
+                ds = (DataStorage) ois.readObject();
+            }
 
             gp.player.playing = ds.playing;
 
@@ -154,6 +167,14 @@ public class SaveLoad {
             System.out.println("Load exception: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    private Path getSaveFilePath() {
+        String appData = System.getenv("APPDATA");
+        Path saveDirectory = appData != null && !appData.trim().isEmpty()
+                ? Paths.get(appData, "HollowBound")
+                : Paths.get(System.getProperty("user.home"), ".hollowbound");
+        return saveDirectory.resolve("save.dat");
     }
 }
 

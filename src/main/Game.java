@@ -10,8 +10,11 @@ public class Game {
         window.setSize(864, 672);
         window.setTitle("HollowBound");
 
-        ImageIcon icon = new ImageIcon("C:\\Users\\USER\\IdeaProjects\\HollowBound2.1\\res\\ui\\HollowBound.png");
-        window.setIconImage(icon.getImage());
+        java.net.URL iconURL = Game.class.getResource("/ui/HollowBound.png");
+        if (iconURL != null) {
+            ImageIcon icon = new ImageIcon(iconURL);
+            window.setIconImage(icon.getImage());
+        }
 
         GamePanel gamePanel = new GamePanel();
         window.add(gamePanel);
